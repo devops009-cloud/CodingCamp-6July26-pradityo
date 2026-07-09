@@ -1,0 +1,374 @@
+/* ============================================================
+   1. VARIABLES
+   ============================================================ */
+
+:root {
+  /* --- Color Palette --- */
+  --color-bg:           #f0f4f8; /* page background        */
+  --color-surface:      #ffffff; /* card background        */
+  --color-primary:      #6c63ff; /* brand / CTA            */
+  --color-primary-dark: #574fd6; /* button hover           */
+  --color-danger:       #e53e3e; /* delete button          */
+  --color-text:         #2d3748; /* body text              */
+  --color-text-muted:   #718096; /* secondary text         */
+  --color-food:         #f6ad55; /* Food category          */
+  --color-transport:    #68d391; /* Transport category     */
+  --color-fun:          #76e4f7; /* Fun category           */
+  --color-error:        #e53e3e; /* validation messages    */
+
+  /* --- Spacing Scale --- */
+  --space-xs:   0.25rem;  /*  4px */
+  --space-sm:   0.5rem;   /*  8px */
+  --space-md:   1rem;     /* 16px */
+  --space-lg:   1.5rem;   /* 24px */
+  --space-xl:   2rem;     /* 32px */
+  --space-2xl:  3rem;     /* 48px */
+
+  /* --- Border Radius --- */
+  --radius-sm:  0.25rem;  /*  4px */
+  --radius-md:  0.5rem;   /*  8px */
+  --radius-lg:  1rem;     /* 16px */
+
+  /* --- Box Shadow --- */
+  --shadow-sm:  0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md:  0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.06);
+  --shadow-lg:  0 10px 15px rgba(0, 0, 0, 0.08), 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* ============================================================
+   2. RESET / BASE
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  min-height: 100vh;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ============================================================
+   3. LAYOUT
+   ============================================================ */
+
+main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+}
+
+/* ============================================================
+   4. HEADER
+   ============================================================ */
+
+header {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: #ffffff;
+  text-align: center;
+  padding: var(--space-xl) var(--space-md);
+}
+
+header h1 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: var(--space-xs);
+}
+
+header p {
+  font-size: 1rem;
+  opacity: 0.85;
+  color: #ffffff;
+}
+
+/* ============================================================
+   5. CARDS
+   ============================================================ */
+
+#summary-card,
+#form-card,
+#chart-card,
+#list-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-lg);
+}
+
+#summary-card h2,
+#form-card h2,
+#chart-card h2,
+#list-card h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--space-md);
+}
+
+/* ============================================================
+   6. FORM
+   ============================================================ */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: 1.5px solid #cbd5e0;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-color: var(--color-primary);
+}
+
+.form-group input.input-error,
+.form-group select.input-error {
+  border-color: var(--color-error);
+}
+
+.error-msg {
+  font-size: 0.8125rem;
+  color: var(--color-error);
+  min-height: 1.1em;
+}
+
+#expense-form button[type="submit"] {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: var(--space-xs);
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+#expense-form button[type="submit"]:hover {
+  background-color: var(--color-primary-dark);
+}
+
+#expense-form button[type="submit"]:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   7. TRANSACTION LIST
+   ============================================================ */
+
+#transaction-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+#transaction-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.transaction-name {
+  flex: 1 1 auto;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.transaction-amount {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+/* Category badge */
+.category-badge {
+  display: inline-block;
+  padding: 0.15em 0.55em;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #2d3748; /* dark text for WCAG AA on light badge backgrounds */
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.category-badge.food {
+  background-color: var(--color-food);
+}
+
+.category-badge.transport {
+  background-color: var(--color-transport);
+}
+
+.category-badge.fun {
+  background-color: var(--color-fun);
+}
+
+/* Delete button */
+.delete-btn {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: var(--color-danger);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  padding: var(--space-xs);
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s;
+}
+
+.delete-btn:hover {
+  background-color: rgba(229, 62, 62, 0.1);
+}
+
+.delete-btn:focus-visible {
+  outline: 3px solid var(--color-danger);
+  outline-offset: 2px;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  font-style: italic;
+  color: var(--color-text-muted);
+  padding: var(--space-lg) 0;
+  justify-content: center;
+}
+
+/* ============================================================
+   8. CHART
+   ============================================================ */
+
+.chart-container {
+  position: relative;
+  height: 260px;
+  width: 100%;
+}
+
+.chart-container canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ============================================================
+   9. BALANCE DISPLAY
+   ============================================================ */
+
+#total-balance {
+  display: block;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-top: var(--space-xs);
+}
+
+/* ============================================================
+   10. MEDIA QUERIES
+   ============================================================ */
+
+@media (min-width: 768px) {
+  main {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Left column: summary card + form card */
+  #summary-card {
+    grid-column: 1;
+  }
+
+  #form-card {
+    grid-column: 1;
+  }
+
+  /* Right column: chart card + list card */
+  #chart-card {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  #list-card {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
